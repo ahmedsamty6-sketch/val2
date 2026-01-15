@@ -1,0 +1,328 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Will you be my Valentine?(MYسامية)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Minimal, self-contained styles (no frameworks) -->
+  <style>
+    :root {
+      --bg1: #ffe6ea;
+      --bg2: #fff5f7;
+      --fg:  #1f2937;     /* gray-800 */
+      --yes: #25c522;     /* green-500 */
+      --yes-hover: #16a34a; /* green-600/700 */
+      --no:  #ef4444;     /* red-500 */
+      --no-hover: #dc2626; /* red-600/700 */
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--fg);
+      background: url('38691be0-6c9e-4cd4-ae31-1f2c40a4bdc6.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .page {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(680px, 100%);
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      padding: 28px 20px 32px;
+      text-align: center;
+    }
+
+    .title {
+      margin: 14px 0 18px;
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .row {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform .08s ease, background-color .15s ease, box-shadow .15s ease;
+      box-shadow: 0 6px 16px rgba(0,0,0,.12);
+    }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+
+    .btn-yes { background: var(--yes); }
+    .btn-yes:hover { background: var(--yes-hover); }
+
+    .btn-no { background: var(--no); }
+    .btn-no:hover { background: var(--no-hover); }
+
+    .gif {
+      width: min(220px, 65vw);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+      user-select: none;
+    }
+
+    .hidden { display: none !important; }
+
+    .note {
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-live="polite">
+    <!-- Initial View -->
+    <section id="view-initial" class="card" role="region" aria-label="Valentine question">
+      <div id="media-container">
+        <img
+          id="media-img"
+          class="gif"
+          src="WhatsApp Image 2026-01-15 at 3.06.00 AM.jpeg"
+          alt="Cute cat holding flowers"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+      <h1 class="title">Will you be my Valentine?(MYسامية)</h1>
+      <div class="row" style="margin-top: 10px;">
+        <button id="btn-yes" class="btn btn-yes" style="font-size:16px;">ايوه موافقه</button>
+        <button id="btn-no" class="btn btn-no">No</button>
+      </div>
+      <p class="note" style="font-weight: 900; color: rgb(0, 0, 0); font-size: 20px;">ملحوظة:اضغطي على لا وشوفي اي الي هيحصل</p>
+    </section>
+
+    <!-- Success View -->
+    <section id="view-success" class="card hidden" role="region" aria-label="Valentine accepted">
+      <img
+        class="gif"
+        src="https://i.pinimg.com/originals/50/08/47/50084772cec3342bb9e4b61f5ff4d189.jpg"
+        alt="Two bears giving a happy kiss"
+        referrerpolicy="no-referrer"
+      />
+      <h2 class="title" style="margin-top: 18px;">الحمد للة بركة دعاكي يمااا ;))</h2>
+      <div class="row">
+        <button id="btn-again" class="btn btn-yes">Ask Again</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal JS: no frameworks -->
+  <script>
+    (function () {
+      const phrases = [
+        "لا",
+        "همممم متاكدة؟",
+        "طب بعد اذنك يا انسه",
+        "يبنت الحلال اخلصي",
+        "هجيبلك شوكولاته وحاجة حلوة",
+        "خلاص هجيبلك ايس هوت شوكليت",
+        "فكري كويس وبعمق",
+        "طب وكدا؟",
+        "هموت مش قادر اتنفس",
+        "خخلاص مت",
+        "الوقتي انا شبح احمد",
+        "هي بقت كدا يعني؟",
+        ":(((( ",
+        "خلاص براحتك",
+        "خلاص مش هسال تاني ",
+        "برده لا؟",
+        "مش هسالك تاني بجد",
+        "اخر مره بجد",
+        "برده؟ طب جربي ايوه مش هتخسري حاجه"
+        
+      ];
+
+      let noCount = 0;
+
+      const viewInitial = document.getElementById("view-initial");
+      const viewSuccess = document.getElementById("view-success");
+      const btnYes = document.getElementById("btn-yes");
+      const btnNo = document.getElementById("btn-no");
+      const btnAgain = document.getElementById("btn-again");
+      const mediaContainer = document.getElementById("media-container");
+
+      function updateMedia() {
+        mediaContainer.innerHTML = "";
+        if (noCount === 1) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "WhatsApp Image 2026-01-15 at 3.06.00 AM.jpeg";
+          img.alt = "Cute cat holding flowers";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 2) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "sad cat.jpeg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 3) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "12b2a0026b5ef4b1afef3f698f152bba.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 4) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "9a8688023803b720887bb11afd90bf46.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 5) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "66607d35ae6ab4ce0f4080d41f9c6e23.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 6) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/1200x/21/13/88/211388a1e9b8cc5ab10f822cf124c5ce.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 7) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/36/1d/45/361d45dea7280e6e54b56960a1296589.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 8) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/54/e4/c2/54e4c2f81d9cc7f9376a9ddf7b0db349.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 9) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/90/23/76/902376a80d3ee52b9ea117374cd06109.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 10) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/20/c7/93/20c7938019d6ba7c82a9c010724b37ce.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 11) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/6f/0a/ca/6f0aca511ddfeb15125ccb0d770a76a9.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 12) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/82/92/d7/8292d7783cec70bd9e0671f9230eb1c0.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 13) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/67/bd/a7/67bda7236c8c00044662160f730b43d4.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 14) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/1200x/76/70/ba/7670baada4e072795cbed4a281fb79a5.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        } else if (noCount === 15) {
+          const img = document.createElement("img");
+          img.className = "gif";
+          img.src = "https://i.pinimg.com/736x/04/fe/e6/04fee6d507ad656be5ae8bab20040d08.jpg";
+          img.alt = "Cat image";
+          img.referrerPolicy = "no-referrer";
+          mediaContainer.appendChild(img);
+        }
+      }
+
+      function updateNoButton() {
+        const text = phrases[Math.min(noCount, phrases.length - 1)];
+        btnNo.textContent = text;
+      }
+
+      function updateYesSize() {
+        const size = Math.min(16 + noCount * 20, 120);
+        btnYes.style.fontSize = size + "px";
+      }
+
+      function showInitial() {
+        viewSuccess.classList.add("hidden");
+        viewInitial.classList.remove("hidden");
+        noCount = 0;
+        updateNoButton();
+        updateYesSize();
+        btnYes.focus();
+      }
+
+      function showSuccess() {
+        viewInitial.classList.add("hidden");
+        viewSuccess.classList.remove("hidden");
+        btnAgain.focus();
+      }
+
+      btnNo.addEventListener("click", function () {
+        noCount += 1;
+        updateNoButton();
+        updateYesSize();
+        updateMedia();
+      });
+
+      btnYes.addEventListener("click", function () {
+        showSuccess();
+      });
+
+      btnAgain.addEventListener("click", function () {
+        showInitial();
+      });
+
+      updateNoButton();
+      updateYesSize();
+    })();
+  </script>
+</body>
+</html>
